@@ -10,6 +10,8 @@ Abra `docs/planejamento/index.html` diretamente no navegador. Não é necessári
 
 A home `docs/index.html` fica em branco. A landing page e seus arquivos ficam em `docs/planejamento/`, correspondendo ao caminho `/planejamento/` quando `docs/` for servido como raiz.
 
+Há uma cópia independente em `docs/planejamento/v2/`, acessível por `/planejamento/v2/` ou abrindo seu `index.html` diretamente. Ela inclui os próprios scripts, estilos e imagens para evitar reutilização dos recursos da URL anterior. Usa a chave de armazenamento `fdt:planejamento-b2b:2027:v2`, preservando as respostas da versão original. As duas pastas são cópias separadas; ao editar, confirmar qual versão é o alvo da tarefa.
+
 `docs/planejamento/` é a versão local atual. `planejamento-b2b/` é um checkout anterior de hospedagem; não sincronizar nem publicar sem solicitação explícita.
 
 ## Respostas

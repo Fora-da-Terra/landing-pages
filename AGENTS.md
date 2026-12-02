@@ -25,6 +25,7 @@
 | Caminho | Responsabilidade |
 | --- | --- |
 | `docs/planejamento/index.html` | Landing e estrutura do questionário/relatório |
+| `docs/planejamento/v2/` | Cópia independente com recursos próprios e chave de armazenamento separada |
 | `docs/planejamento/app.js` | Perguntas, validações, navegação e armazenamento |
 | `docs/planejamento/model.js` | Regras PWR5, matrizes, orçamento, funil e recomendações |
 | `docs/planejamento/report.js` e `report.css` | Resultado online, gráficos e taxas editáveis |
@@ -60,6 +61,7 @@
 - Taxas do funil são hipóteses editáveis, não benchmarks ou garantias. Taxa zero com meta positiva torna o cenário inviável.
 - Não inventar valores médios de faixas, teto de orçamento aberto, datas de início ou dados comerciais ausentes.
 - Preservar respostas antigas válidas ao mudar o formulário. A chave atual é `fdt:planejamento-b2b:2027:v1`, com formato interno `version: 2`.
+- A cópia em `/planejamento/v2/` usa `fdt:planejamento-b2b:2027:v2` para isolar o estado da versão original. Confirmar a versão alvo antes de editar; não sincronizar ou apagar a outra cópia sem necessidade da tarefa.
 - Se o armazenamento estiver indisponível, permitir uso em memória e informar a limitação.
 
 ## Integração RD Station e hospedagem
