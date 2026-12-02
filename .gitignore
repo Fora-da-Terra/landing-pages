@@ -1,1 +1,7 @@
 planejamento-b2b/
+.env
+.env.*
+!.env.example
+__pycache__/
+.runtime/
+integrations/php/private/state/

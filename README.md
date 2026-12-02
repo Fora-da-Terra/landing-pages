@@ -1,6 +1,6 @@
 # Planejamento de marketing B2B — Fora da Terra
 
-Landing page estática com questionário de cinco etapas, reproduzindo as perguntas, opções e tipos de input do planejador da Tsuru. A identidade combina azul profundo com destaques em rosa e violeta, inspirados nas referências da Fora da Terra.
+Landing page estática com questionário de cinco etapas e 26 campos, adaptada ao briefing funcional FDT 2027. O resultado é exibido diretamente na página: diagnóstico PWR5, distribuição orçamentária, funil editável, prioridades e roteiro de 90 dias. A identidade combina azul profundo com destaques em rosa e violeta.
 
 ## Executar localmente
 
@@ -14,10 +14,34 @@ A home `docs/index.html` fica em branco. A landing page e seus arquivos ficam em
 
 ## Respostas
 
-As respostas são salvas automaticamente no `localStorage`, com a chave `fdt:planejamento-b2b:2027:v1`. O JSON inclui `version`, `year`, `step`, `answers`, `completed` e `updatedAt`. As chaves de respostas são `segment`, `size`, `currentBudget`, `currentBudgetExact`, `challenge`, `tracking`, `clients`, `value`, `valueType`, `nextBudget`, `nextBudgetExact`, `priority`, `execution`, `when`, `leadName`, `leadCompany`, `leadRole`, `leadEmail`, `leadPhone` e `leadBusinessModel`.
+As respostas são salvas automaticamente no `localStorage`, com a chave `fdt:planejamento-b2b:2027:v1`. A chave foi preservada para migrar respostas da versão anterior. O JSON usa `version: 2`, com `year`, `step`, `answers`, `completed`, `updatedAt`, `generatedAt` e `rates`. Os novos campos são `planning`, `image`, `attraction`, `integration`, `technology` e `website`.
 
-As quatro primeiras etapas usam seleções de uma opção, com quatro campos numéricos opcionais. O tipo de valor é obrigatório somente quando o valor médio é preenchido; o prazo aparece somente para contratação, troca de agência ou ampliação de parceiro atual. A quinta etapa usa quatro campos digitáveis de identificação e dois selects, como na referência. Todos os dados continuam apenas no navegador.
+As quatro primeiras etapas usam seleções de uma opção e quatro campos numéricos opcionais. O tipo de valor é obrigatório somente quando o valor médio é preenchido; o prazo aparece somente para contratação, troca de agência ou ampliação de parceiro atual. A quinta etapa usa quatro campos de identificação obrigatórios, dois selects e site institucional opcional. Todos os dados continuam apenas no navegador.
 
-Ao recarregar a página, as respostas e a etapa são recuperadas. A conclusão confirma o salvamento e permite revisar as respostas. Não há geração de resultado, integração de CRM nem envio de respostas para servidor nesta versão. O armazenamento pertence ao navegador e à origem do site; limpar os dados do site remove o progresso.
+Ao recarregar a página, as respostas, a etapa ou o relatório e as taxas válidas do funil são recuperados. Respostas antigas são preservadas, mas o participante volta à etapa das novas perguntas PWR5 antes de gerar um resultado completo. A revisão mantém os dados preenchidos; gerar novamente restaura as premissas iniciais do funil. Se o armazenamento estiver bloqueado, a experiência funciona em memória, com aviso de que não haverá persistência. “Apagar meus dados locais” limpa as respostas e o relatório.
 
-As fontes são carregadas pelo Google Fonts, com fontes locais de fallback. A ilustração é feita em CSS.
+O relatório apresenta níveis qualitativos de estrutura e próximos avanços, sem nota numérica ou percentual de perfeição. As pontuações originais do briefing permanecem no cálculo interno, sem redução artificial. O radar representa as cinco faixas qualitativas; respostas N/A não valem zero e impedem classificação geral e polígono fechado. Mesmo no nível mais alto, cada pilar mostra como evoluir e como a FDT pode ajudar. Percentuais do orçamento continuam somando 100%, pois distribuem o investimento.
+
+PDF, envio de e-mail, RD Station e score comercial ficam para uma próxima fase. O CTA usa o e-mail oficial já conhecido; o WhatsApp precisa ser confirmado e configurado em `report.js` antes de ser habilitado. Não há credenciais nem requisições de integração nesta versão.
+
+O backend RD Station está preparado como endpoint PHP independente para a HostGator, sem carregar WordPress, plugins ou banco de dados. Ainda não está hospedado nem conectado à landing. Os testes reais do campo de texto aguardam credenciais e autorização para execução. Veja [integração e scripts de teste](integrations/README.md). `.env.example` documenta as variáveis; `.env` é privado e ignorado pelo Git.
+
+## Organização e verificação
+
+- `app.js`: questionário, validações, migração e armazenamento.
+- `model.js`: pontuações PWR5, matrizes, orçamento, funil e recomendações.
+- `report.js` e `report.css`: relatório online, gráficos SVG/CSS, taxas editáveis e contato.
+- `styles.css`: identidade e layout da landing.
+- `identity.css`: identidade visual recebida em `planejador-fdt-2027-final.html`, aplicada à landing, ao formulário e ao relatório.
+- `assets/`: logo, favicons, fundo estrelado, Terra e indústria lunar extraídos do HTML do cliente, preservando os arquivos originais. A máscara SVG também fica embutida no CSS para permitir abertura direta via `file://`.
+- `visuals.js`: movimento sutil da imagem da Terra, desativado para toque e preferência por movimento reduzido.
+
+Testes das regras, sem dependências:
+
+```powershell
+node --test tests/planner-model.test.cjs
+```
+
+O teste de navegador `tests/planner-browser.test.cjs` usa Playwright e Chrome, abrindo o HTML via `file://`, sem servidor. Informe `PLAYWRIGHT_PATH` caso o pacote esteja instalado fora do projeto e `CHROME_PATH` se o Chrome estiver em outro caminho.
+
+A tipografia segue o arquivo do cliente: Nexa quando instalada no dispositivo, com Manrope e fontes do sistema como alternativas. As fontes de fallback também são solicitadas ao Google Fonts. As imagens da identidade estão armazenadas localmente; não dependem do HTML em Downloads.

@@ -1,0 +1,114 @@
+/* Identidade visual fornecida pelo cliente em planejador-fdt-2027-final.html. */
+@font-face{font-family:"Nexa Preview";src:local("Nexa Regular"),local("Nexa-Regular");font-weight:400;font-display:swap}
+@font-face{font-family:"Nexa Preview";src:local("Nexa Bold"),local("Nexa-Bold");font-weight:700;font-display:swap}
+@font-face{font-family:"Nexa Preview";src:local("Nexa Extra Bold"),local("Nexa-ExtraBold");font-weight:800;font-display:swap}
+:root{--fdt-font:"Nexa Preview","Manrope",system-ui,sans-serif;--pink:#ff004d;--green:#0dffb1;--muted:#bac6df}
+body{font-family:var(--fdt-font);isolation:isolate;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#061331 url(assets/space-background.webp) center/cover no-repeat}
+.brand{min-width:0}
+.fdt-logo{display:block;width:clamp(115px,17vw,218px);height:auto;mix-blend-mode:lighten}
+.hero-art{height:auto;width:100%;transform:none;margin:0 auto;min-width:0}
+.hero-art::before{content:none}
+.hero-art img{display:block;width:100%;height:auto;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.hero-cta{background:#ff004d;border-radius:12px;font-weight:800;line-height:1.25;text-align:center}
+.hero-cta{color:#fff;text-shadow:0 1px 2px #480012}
+.hero-cta:hover{background:#d90042}
+.fdt-sparkle{font-size:1.65em;line-height:1}
+.hero h1{font-weight:800}
+h2,h3,.button{font-weight:700}
+.planner-section::before{content:none}
+.planner-card{background:#091a36e8}
+.faq-items details{background:#091a36ba;padding-inline:1rem}
+@media(max-width:600px){.hero-art{width:100%;margin:0 auto}.hero-benefits{flex-wrap:wrap}.hero-cta{font-size:0.9rem}.brand{white-space:normal}}
+
+/* Identidade FDT e revisão da chamada final */
+.fdt-logo {mix-blend-mode:normal}
+.button, .button-primary, .button-outline, .button-back {
+  background:var(--pink); border-color:var(--pink); color:white;
+  padding-inline:1.25rem; text-shadow:0 1px 2px #53001a;
+}
+.button:not(:disabled):hover {background:#d90042;border-color:#d90042}
+.button:disabled {opacity:.38;transform:none}
+.header-cta span {color:inherit}
+.step-icon, .detail-list article > span, .faq summary::after {
+  color:var(--pink);
+}
+.step-icon {background:#ff004d14;border-color:#ff004d4d}
+.choice:has(input:checked) {
+  background:#ff004d24;border-color:var(--pink);color:white;
+}
+.choice input {accent-color:var(--pink)}
+.choice input:checked {border-color:var(--pink);background:white}
+.faq details, .faq details:first-child {padding-block:1.25rem}
+.faq summary {align-items:center}
+.bottom-cta {
+  position:relative;isolation:isolate;display:grid;align-items:center;
+  min-height:clamp(390px,45vw,680px);padding:0;
+  text-align:left;background:none;overflow:hidden;
+}
+.bottom-cta-art {
+  position:absolute;inset:0 0 0 auto;z-index:-1;
+  width:76%;height:100%;object-fit:cover;object-position:right center;
+  mask-image:linear-gradient(to right,transparent,black 24%);
+}
+.bottom-cta-inner {width:100%;padding-block:4rem}
+.bottom-cta h2 {font-size:clamp(2rem,3.6vw,3.5rem);max-width:18ch}
+.bottom-cta p {font-size:.875rem}
+@media (max-width:700px) {
+  .bottom-cta {min-height:0}
+  .bottom-cta-inner {padding-block:2.75rem 1.5rem;grid-row:1}
+  .bottom-cta-art {
+    position:static;grid-row:2;width:100%;height:auto;
+    mask-image:linear-gradient(to bottom,transparent,black 18%);
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .hero-art img {
+    transform:perspective(900px) translate(var(--offset-x,0px),var(--offset-y,0px))
+      rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+    transition:transform 240ms ease-out;
+  }
+}
+
+/* Ajustes finais da identidade e integração do complexo lunar. */
+.fdt-logo { width:clamp(92px,13.6vw,174.4px) }
+.positioning > a span { color:var(--green) }
+.step-nav li > span { color:white }
+.step-nav li.active > span { background:var(--pink);border-color:var(--pink) }
+.step-nav li.done > span { background:none;border-color:var(--pink) }
+@media (min-width:701px) {
+  .bottom-cta-art {
+    inset:auto 0 0 auto;
+    width:min(76%,1000px);height:auto;object-fit:initial;
+  }
+}
+.bottom-cta-art {
+  mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201448%201086%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22edge%22%20x%3D%22-10%25%22%20y%3D%22-10%25%22%20width%3D%22120%25%22%20height%3D%22120%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%225%22%2F%3E%3C%2Ffilter%3E%3ClinearGradient%20id%3D%22ground-fade%22%20x1%3D%220%25%22%20x2%3D%22100%25%22%20y1%3D%220%25%22%20y2%3D%220%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.055%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.14%22%2F%3E%3Cstop%20offset%3D%22.12%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.58%22%2F%3E%3Cstop%20offset%3D%22.21%22%20stop-color%3D%22white%22%20stop-opacity%3D%221%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%20790%20L28%20782%2070%20786%20100%20800%20138%20796%20175%20813%20215%20824%20L248%20820%20261%20776%20301%20762%20329%20762%20331%20700%20437%20655%20453%20650%20L457%20629%20523%20616%20553%20581%20583%20578%20C655%20469%20737%20387%20844%20326%20C961%20260%201080%20232%201223%20246%20L1225%20234%201225%20209%201233%20194%201246%20186%201271%20179%201278%20171%20L1282%20171%201284%20154%201289%20151%201294%20176%201310%20183%201317%20194%20L1317%20230%201324%20251%20C1370%20255%201415%20263%201448%20274%20L1448%201086%20H0%20Z%22%20fill%3D%22url%28%23ground-fade%29%22%20filter%3D%22url%28%23edge%29%22%2F%3E%3C%2Fsvg%3E");
+  mask-size:100% 100%;
+  mask-repeat:no-repeat;
+}
+
+/* Aplicação da identidade do cliente ao relatório atual. */
+h1,h2,h3,h4,.brand,.brand-sub{font-family:var(--fdt-font)}
+.report .executive-grid strong,.report .funnel-grid strong{font-family:var(--fdt-font)}
+.report-block{background:linear-gradient(115deg,#091a36ed,#07162ee8)}
+.report-tag{background:#ff004d12;border-color:#ff004d55;color:#ffd3df}
+.pwr-radar polygon[fill="#d452c72b"]{fill:#ff004d24;stroke:var(--pink)}
+.pwr-radar circle{fill:var(--pink)}
+.pillar-level,.funnel-glossary dt,.phase-time{color:var(--green)}
+.fdt-contribution>span,.phase-deliverable>span{color:#ff779f}
+.report-list li::marker,.action-list article>span{color:var(--pink)}
+.budget-row>div:nth-child(2){color:var(--green)}
+.funnel-grid>div{border-color:#ff004d40;background:linear-gradient(120deg,#ff004d0d,#091a36)}
+.funnel-grid>div:last-child{border-color:#0dffb166;background:linear-gradient(120deg,#0dffb114,#091a36)}
+.execution-context{border-left-color:var(--pink);background:#ff004d08}
+.outlook-grid article{border-top-color:#ff004d55}
+.report-contact{background:radial-gradient(ellipse,#ff004d12,transparent 70%)}
+.funnel-message{border-color:#ff004d55;background:#ff004d0d;color:#f0d9e1}
+.field-help{color:var(--muted)}
+.intro-decoration span{color:var(--pink)}
+.intro-decoration div{border-color:#ff004d40}
+.progress-track>div{background:var(--pink)}
+.text-input:focus,.select-input:focus{border-color:var(--pink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline-color:var(--green)}
+.report .button-outline{box-shadow:none}

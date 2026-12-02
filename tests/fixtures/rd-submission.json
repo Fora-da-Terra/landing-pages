@@ -1,0 +1,31 @@
+{
+  "submission_id": "00000000-0000-4000-8000-000000000001",
+  "answers": {
+    "segment": "Indústria",
+    "size": "1–10",
+    "currentBudget": "Até R$ 5 mil",
+    "currentBudgetExact": "",
+    "challenge": "Gerar demanda",
+    "tracking": "Sim, temos dados",
+    "planning": "Sim, documentado e acompanhado",
+    "image": "Sim, estamos bem posicionados",
+    "attraction": "Indicações e relacionamentos",
+    "integration": "Integrada, metas compartilhadas",
+    "technology": "Planilhas e controles manuais",
+    "clients": "5",
+    "value": "50000",
+    "valueType": "Venda pontual",
+    "nextBudget": "Até R$ 5 mil",
+    "nextBudgetExact": "",
+    "priority": "Aquisição",
+    "execution": "Contratar uma agência",
+    "when": "Imediatamente",
+    "leadName": "Participante de teste",
+    "leadCompany": "Industria de teste",
+    "leadRole": "CEO / Sócio / Diretor",
+    "leadEmail": "teste@example.com",
+    "leadPhone": "11999999999",
+    "leadBusinessModel": "B2B",
+    "website": "example.com"
+  }
+}

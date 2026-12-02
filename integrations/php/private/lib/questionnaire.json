@@ -1,0 +1,302 @@
+[
+  {
+    "title": "Sua indústria",
+    "description": "Conte um pouco sobre seu negócio para personalizarmos as recomendações.",
+    "fields": [
+      {
+        "key": "segment",
+        "label": "Qual é o segmento da sua indústria?",
+        "options": [
+          "Indústria",
+          "Tecnologia / SaaS",
+          "Serviços B2B",
+          "Distribuição / Atacado",
+          "Outro B2B"
+        ]
+      },
+      {
+        "key": "size",
+        "label": "Quantos colaboradores sua indústria possui?",
+        "options": [
+          "1–10",
+          "11–50",
+          "51–200",
+          "201–500",
+          "Mais de 500",
+          "Prefiro não informar"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Cenário atual",
+    "description": "Entenda o ponto de partida da operação de marketing.",
+    "fields": [
+      {
+        "key": "currentBudget",
+        "label": "Quanto sua indústria investe mensalmente em marketing hoje?",
+        "options": [
+          "Até R$ 5 mil",
+          "R$ 5–15 mil",
+          "R$ 15–30 mil",
+          "R$ 30–60 mil",
+          "Acima de R$ 60 mil",
+          "Não sei"
+        ],
+        "help": "Investimento total (mídia, serviços, tecnologia e produção), não apenas anúncios."
+      },
+      {
+        "key": "currentBudgetExact",
+        "label": "Valor mensal exato, se souber (opcional)",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "placeholder": "Ex.: 20000",
+        "optional": true
+      },
+      {
+        "key": "challenge",
+        "label": "Qual é o principal desafio de marketing atualmente?",
+        "options": [
+          "Gerar demanda",
+          "Melhorar qualidade dos leads",
+          "Aumentar conversão",
+          "Fortalecer marca",
+          "Estruturar estratégia"
+        ]
+      },
+      {
+        "key": "tracking",
+        "label": "Sua indústria acompanha a conversão de oportunidades em vendas?",
+        "options": [
+          "Sim, temos dados",
+          "Parcialmente",
+          "Ainda não"
+        ]
+      },
+      {
+        "key": "planning",
+        "label": "Seu planejamento de marketing está conectado às metas comerciais?",
+        "options": [
+          "Sim, documentado e acompanhado",
+          "Temos planejamento, mas não acompanhamos regularmente",
+          "Realizamos ações pontuais",
+          "Ainda não temos planejamento"
+        ]
+      },
+      {
+        "key": "image",
+        "label": "A imagem da sua indústria representa sua capacidade técnica e operacional?",
+        "options": [
+          "Sim, estamos bem posicionados",
+          "Parcialmente, precisamos evoluir",
+          "Não, comunicação desatualizada",
+          "Nunca avaliamos essa questão"
+        ]
+      },
+      {
+        "key": "attraction",
+        "label": "Como sua indústria atrai novos clientes?",
+        "options": [
+          "Indicações e relacionamentos",
+          "Representantes e prospecção comercial",
+          "Feiras e eventos industriais",
+          "Marketing digital",
+          "Diferentes canais de forma integrada",
+          "Não sabemos identificar"
+        ]
+      },
+      {
+        "key": "integration",
+        "label": "Como funciona a integração entre marketing e vendas?",
+        "options": [
+          "Integrada, metas compartilhadas",
+          "Integração parcial",
+          "Trabalham independentemente",
+          "Sem estrutura de marketing"
+        ]
+      },
+      {
+        "key": "technology",
+        "label": "Quais tecnologias sua indústria utiliza em marketing e vendas?",
+        "options": [
+          "Planilhas e controles manuais",
+          "CRM comercial",
+          "CRM e automação",
+          "CRM, automação e inteligência de dados integrados",
+          "Nenhuma",
+          "Não sei informar"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Metas para 2027",
+    "description": "Defina as metas e os recursos para o próximo ano.",
+    "fields": [
+      {
+        "key": "clients",
+        "label": "Quantos novos clientes deseja conquistar em 2027?",
+        "type": "number",
+        "min": 0,
+        "max": 100000,
+        "placeholder": "Ex.: 24",
+        "optional": true,
+        "help": "Se ainda não definiu, deixe em branco. Zero é uma meta válida."
+      },
+      {
+        "key": "value",
+        "label": "Qual o valor médio de um novo cliente? (R$)",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": "0.01",
+        "placeholder": "Ex.: 50000",
+        "optional": true,
+        "help": "Se não souber, deixe em branco."
+      },
+      {
+        "key": "valueType",
+        "label": "O valor representa:",
+        "options": [
+          "Venda pontual",
+          "Receita anual de contrato"
+        ],
+        "optional": true
+      },
+      {
+        "key": "nextBudget",
+        "label": "Qual o orçamento mensal previsto para marketing em 2027?",
+        "options": [
+          "Até R$ 5 mil",
+          "R$ 5–15 mil",
+          "R$ 15–30 mil",
+          "R$ 30–60 mil",
+          "Acima de R$ 60 mil",
+          "Indefinido"
+        ],
+        "help": "Investimento total (mídia, serviços, tecnologia e produção), não apenas anúncios."
+      },
+      {
+        "key": "nextBudgetExact",
+        "label": "Valor mensal exato, se souber (opcional)",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "placeholder": "Ex.: 20000",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "title": "Sua estratégia",
+    "description": "Vamos transformar suas respostas em prioridades práticas.",
+    "fields": [
+      {
+        "key": "priority",
+        "label": "Qual será a principal prioridade estratégica em 2027?",
+        "options": [
+          "Aquisição",
+          "Conversão",
+          "Posicionamento",
+          "Expansão",
+          "Estruturação"
+        ]
+      },
+      {
+        "key": "execution",
+        "label": "Como sua indústria pretende executar o marketing em 2027?",
+        "options": [
+          "Contratar uma agência",
+          "Trocar de agência",
+          "Ampliar parceiro atual",
+          "Equipe interna",
+          "Ainda estamos avaliando"
+        ]
+      },
+      {
+        "key": "when",
+        "label": "Quando pretende iniciar esse projeto?",
+        "options": [
+          "Imediatamente",
+          "Nos próximos 3 meses",
+          "Primeiro semestre de 2027",
+          "Sem previsão"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Identificação",
+    "description": "Conclua com seus dados profissionais. As informações ficam salvas apenas neste navegador.",
+    "fields": [
+      {
+        "key": "leadName",
+        "label": "Nome completo *",
+        "type": "text",
+        "placeholder": "Seu nome",
+        "minLength": 3,
+        "maxLength": 120,
+        "autocomplete": "name"
+      },
+      {
+        "key": "leadCompany",
+        "label": "Nome da indústria *",
+        "type": "text",
+        "placeholder": "Nome da indústria",
+        "maxLength": 150,
+        "autocomplete": "organization"
+      },
+      {
+        "key": "leadRole",
+        "label": "Cargo *",
+        "type": "select",
+        "placeholder": "Selecione",
+        "options": [
+          "CEO / Sócio / Diretor",
+          "Head / Gerente de Marketing",
+          "Coordenador",
+          "Analista",
+          "Outro"
+        ]
+      },
+      {
+        "key": "leadEmail",
+        "label": "E-mail corporativo *",
+        "type": "email",
+        "placeholder": "voce@empresa.com.br",
+        "maxLength": 160,
+        "autocomplete": "email"
+      },
+      {
+        "key": "leadPhone",
+        "label": "WhatsApp com DDD *",
+        "type": "tel",
+        "placeholder": "(21) 99999-9999",
+        "maxLength": 15,
+        "autocomplete": "tel"
+      },
+      {
+        "key": "leadBusinessModel",
+        "label": "Qual é o seu modelo de negócio?*",
+        "type": "select",
+        "placeholder": "Selecione",
+        "options": [
+          "B2B",
+          "B2C",
+          "B2B e B2C"
+        ]
+      },
+      {
+        "key": "website",
+        "label": "Site institucional (opcional)",
+        "type": "text",
+        "placeholder": "suaindustria.com.br",
+        "optional": true,
+        "maxLength": 2048,
+        "autocomplete": "url",
+        "help": "Pode informar um domínio ou URL. O site não será analisado automaticamente."
+      }
+    ]
+  }
+]
