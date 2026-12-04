@@ -1,0 +1,121 @@
+.planner-card {
+  color-scheme: light;
+  --form-ink: #091a36;
+  --form-accent: #bc0039;
+  --form-control-border: #76839a;
+  --muted: #47566e;
+  --line: #d8e0ea;
+  background: #fff;
+  border-color: var(--line);
+  color: var(--form-ink);
+}
+
+.planner-card .planner-top,
+.planner-card .planner-top > span:last-child,
+.planner-card .step-nav li,
+.planner-card .optional,
+.planner-card .form-actions #save-status {
+  color: var(--muted);
+}
+
+.planner-card .progress-track {
+  background: #e9edf3;
+}
+
+.planner-card .progress-track > div {
+  background: var(--form-accent);
+}
+
+.planner-card .step-nav li > span {
+  background: #f1f4f8;
+  border-color: var(--form-control-border);
+  color: var(--muted);
+}
+
+.planner-card .step-nav li.active {
+  color: var(--form-ink);
+  font-weight: 700;
+}
+
+.planner-card .step-nav li.active > span {
+  background: var(--form-accent);
+  border-color: var(--form-accent);
+  color: #fff;
+}
+
+.planner-card .step-nav li.done > span {
+  background: #e5f7ef;
+  border-color: #247451;
+  color: #146141;
+}
+
+.planner-card :is(.choice, .text-input, .select-input) {
+  background: #fff;
+  border-color: var(--form-control-border);
+  color: var(--form-ink);
+}
+
+.planner-card .text-input::placeholder {
+  color: var(--muted);
+}
+
+.planner-card .select-wrap::after,
+.planner-card .choice input {
+  border-color: var(--form-control-border);
+}
+
+.planner-card .choice:hover {
+  background: #f1f4f8;
+}
+
+.planner-card .choice:has(input:checked) {
+  background: #fff0f4;
+  border-color: var(--form-accent);
+  color: var(--form-ink);
+}
+
+.planner-card .choice input:checked,
+.planner-card :is(.text-input, .select-input):focus {
+  border-color: var(--form-accent);
+}
+
+.planner-card :is(button, input, select):focus-visible {
+  outline-color: var(--form-accent);
+}
+
+.planner-card .button-primary {
+  background: var(--form-accent);
+  border-color: var(--form-accent);
+  color: #fff;
+  text-shadow: none;
+}
+
+.planner-card .button-primary:not(:disabled):hover {
+  background: #9d002e;
+  border-color: #9d002e;
+}
+
+.planner-card .button-back,
+.planner-card .button-back:not(:disabled):hover {
+  background: #f1f4f8;
+  border-color: var(--form-control-border);
+  color: var(--form-ink);
+  text-shadow: none;
+}
+
+.planner-card .button-back:disabled {
+  opacity: 1;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.planner-card .privacy-notice {
+  background: #f1f4f8;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.planner-card .error-message {
+  background: #fff0f4;
+  color: #9d002e;
+}
