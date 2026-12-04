@@ -5,3 +5,5 @@ planejamento-b2b/
 __pycache__/
 .runtime/
 integrations/php/private/state/
+integrations/php/private/config.php
+integrations/php/private/config..php

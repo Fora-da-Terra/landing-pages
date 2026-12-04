@@ -38,6 +38,33 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
     await page.locator('#website').fill('example.com'); await next();
     assert.equal(await page.locator('#planning-report').isVisible(), true);
     assert.equal(await page.locator('#planejador').isVisible(), false);
+    assert.equal(await page.locator('#submission-status').innerText(), '');
+    const submission = await page.evaluate(async () => {
+      const requests = [];
+      const originalFetch = window.fetch;
+      window.fetch = async (url, options) => {
+        const payload = JSON.parse(options.body);
+        requests.push({ url, method: options.method, payload });
+        return requests.length === 1
+          ? new Response('{"error":"rd_rejected"}', { status: 502 })
+          : new Response(JSON.stringify({ status: 'sent', submission_id: payload.submission_id }));
+      };
+      try {
+        await sendSubmission();
+        await sendSubmission();
+        await sendSubmission();
+        return { requests, status: state.submission.status };
+      } finally {
+        window.fetch = originalFetch;
+      }
+    });
+    assert.equal(submission.status, 'sent');
+    assert.equal(submission.requests.length, 2);
+    assert.deepEqual(submission.requests[0], submission.requests[1]);
+    assert.equal(submission.requests[0].url, 'https://andrepereira.com.br/fora-da-terra/api/submit.php');
+    assert.equal(submission.requests[0].method, 'POST');
+    assert.match(submission.requests[0].payload.submission_id, /^[a-f0-9-]{36}$/);
+    assert.equal(submission.requests[0].payload.answers.leadEmail, 'teste@example.com');
     assert.equal(await page.locator('#planning-report > .report-block').count(), 12); // Cabeçalho e CTA completam os 14 blocos.
     assert.ok((await page.locator('.report-heading h2').innerText()).includes('<script>'));
     assert.equal(await page.locator('#planning-report script').count(), 0);

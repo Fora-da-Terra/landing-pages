@@ -228,7 +228,7 @@
   },
   {
     "title": "Identificação",
-    "description": "Conclua com seus dados profissionais. As informações ficam salvas apenas neste navegador.",
+    "description": "Conclua com seus dados profissionais para gerar o planejamento.",
     "fields": [
       {
         "key": "leadName",

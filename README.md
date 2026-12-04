@@ -18,15 +18,15 @@ Há uma cópia independente em `docs/planejamento/v2/`, acessível por `/planeja
 
 As respostas são salvas automaticamente no `localStorage`, com a chave `fdt:planejamento-b2b:2027:v1`. A chave foi preservada para migrar respostas da versão anterior. O JSON usa `version: 2`, com `year`, `step`, `answers`, `completed`, `updatedAt`, `generatedAt` e `rates`. Os novos campos são `planning`, `image`, `attraction`, `integration`, `technology` e `website`.
 
-As quatro primeiras etapas usam seleções de uma opção e quatro campos numéricos opcionais. O tipo de valor é obrigatório somente quando o valor médio é preenchido; o prazo aparece somente para contratação, troca de agência ou ampliação de parceiro atual. A quinta etapa usa quatro campos de identificação obrigatórios, dois selects e site institucional opcional. Todos os dados continuam apenas no navegador.
+As quatro primeiras etapas usam seleções de uma opção e quatro campos numéricos opcionais. O tipo de valor é obrigatório somente quando o valor médio é preenchido; o prazo aparece somente para contratação, troca de agência ou ampliação de parceiro atual. A quinta etapa usa quatro campos de identificação obrigatórios, dois selects e site institucional opcional. O progresso é salvo no navegador. Ao gerar o relatório em /planejamento/ no domínio de produção, a página envia as respostas ao endpoint da Hostinger.
 
 Ao recarregar a página, as respostas, a etapa ou o relatório e as taxas válidas do funil são recuperados. Respostas antigas são preservadas, mas o participante volta à etapa das novas perguntas PWR5 antes de gerar um resultado completo. A revisão mantém os dados preenchidos; gerar novamente restaura as premissas iniciais do funil. Se o armazenamento estiver bloqueado, a experiência funciona em memória, com aviso de que não haverá persistência. “Apagar meus dados locais” limpa as respostas e o relatório.
 
 O relatório apresenta níveis qualitativos de estrutura e próximos avanços, sem nota numérica ou percentual de perfeição. As pontuações originais do briefing permanecem no cálculo interno, sem redução artificial. O radar representa as cinco faixas qualitativas; respostas N/A não valem zero e impedem classificação geral e polígono fechado. Mesmo no nível mais alto, cada pilar mostra como evoluir e como a FDT pode ajudar. Percentuais do orçamento continuam somando 100%, pois distribuem o investimento.
 
-PDF, envio de e-mail, RD Station e score comercial ficam para uma próxima fase. O CTA usa o e-mail oficial já conhecido; o WhatsApp precisa ser confirmado e configurado em `report.js` antes de ser habilitado. Não há credenciais nem requisições de integração nesta versão.
+PDF, envio de e-mail e score comercial ficam para uma próxima fase. O CTA usa o e-mail oficial já conhecido; o WhatsApp precisa ser confirmado e configurado em `report.js` antes de ser habilitado. O navegador envia apenas as respostas e o identificador da submissão. A chave de API fica no servidor.
 
-O backend RD Station está preparado como endpoint PHP independente para a HostGator, sem carregar WordPress, plugins ou banco de dados. Ainda não está hospedado nem conectado à landing. Os testes reais do campo de texto aguardam credenciais e autorização para execução. Veja [integração e scripts de teste](integrations/README.md). `.env.example` documenta as variáveis; `.env` é privado e ignorado pelo Git.
+O backend RD Station é um endpoint PHP independente na Hostinger. O teste de produção confirmou que o resumo chegou ao RD em um único campo, com correspondência exata. Veja [integração e scripts de teste](integrations/README.md).
 
 ## Organização e verificação
 

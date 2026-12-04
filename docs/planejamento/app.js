@@ -26,7 +26,7 @@ const stages = [
     { key: 'execution', label: 'Como sua indústria pretende executar o marketing em 2027?', options: ['Contratar uma agência', 'Trocar de agência', 'Ampliar parceiro atual', 'Equipe interna', 'Ainda estamos avaliando'] },
     { key: 'when', label: 'Quando pretende iniciar esse projeto?', options: ['Imediatamente', 'Nos próximos 3 meses', 'Primeiro semestre de 2027', 'Sem previsão'], showIf: answers => ['Contratar uma agência', 'Trocar de agência', 'Ampliar parceiro atual'].includes(answers.execution) }
   ]},
-  { title: 'Identificação', description: 'Conclua com seus dados profissionais. As informações ficam salvas apenas neste navegador.', fields: [
+  { title: 'Identificação', description: 'Conclua com seus dados profissionais para gerar o planejamento.', fields: [
     { key: 'leadName', label: 'Nome completo *', type: 'text', placeholder: 'Seu nome', minLength: 3, maxLength: 120, autocomplete: 'name' },
     { key: 'leadCompany', label: 'Nome da indústria *', type: 'text', placeholder: 'Nome da indústria', maxLength: 150, autocomplete: 'organization' },
     { key: 'leadRole', label: 'Cargo *', type: 'select', placeholder: 'Selecione', options: ['CEO / Sócio / Diretor', 'Head / Gerente de Marketing', 'Coordenador', 'Analista', 'Outro'] },
@@ -41,6 +41,13 @@ const content = document.getElementById('step-content');
 const error = document.getElementById('form-error');
 const status = document.getElementById('save-status');
 const fields = stages.flatMap(stage => stage.fields);
+const submissionEndpoint = 'https://andrepereira.com.br/fora-da-terra/api/submit.php';
+const submissionMessages = {
+  sending: 'Enviando suas respostas à Fora da Terra…',
+  sent: 'Suas respostas foram enviadas à Fora da Terra.',
+  rejected: 'O envio não foi aceito. Você pode revisar as respostas e gerar o planejamento novamente.',
+  uncertain: 'Não foi possível confirmar o envio. Seu planejamento está disponível nesta página.'
+};
 const isVisible = field => !field.showIf || field.showIf(state.answers);
 const requiredField = field => !field.optional || (field.key === 'valueType' && state.answers.value !== undefined && state.answers.value !== '');
 let state = { version: 2, year: 2027, step: 0, answers: {}, completed: false, updatedAt: null, generatedAt: null, rates: [...M.DEFAULT_RATES] };
@@ -81,6 +88,10 @@ try {
     const firstIncomplete = stages.findIndex(stage => stage.fields.filter(isVisible).some(field => !validAnswer(field, state.answers[field.key])));
     if (firstIncomplete !== -1 && firstIncomplete < state.step) state.step = firstIncomplete;
     state.updatedAt = typeof saved.updatedAt === 'string' ? saved.updatedAt : null;
+    if (saved.submission && /^[a-f0-9]{64}$/.test(saved.submission.fingerprint) &&
+        /^[a-f0-9-]{36}$/.test(saved.submission.id) && Object.hasOwn(submissionMessages, saved.submission.status)) {
+      state.submission = { ...saved.submission, status: saved.submission.status === 'sending' ? 'uncertain' : saved.submission.status };
+    }
     state.generatedAt = typeof saved.generatedAt === 'string' && Number.isFinite(Date.parse(saved.generatedAt)) ? saved.generatedAt : state.updatedAt;
     if (Array.isArray(saved.rates) && saved.rates.length === 3 && saved.rates.every(rate => M.number(rate) !== null && Number(rate) >= 0 && Number(rate) <= 100)) state.rates = saved.rates;
     if (state.completed && !state.generatedAt) state.generatedAt = new Date().toISOString();
@@ -98,6 +109,57 @@ function persist() {
     storageAvailable = false;
     status.textContent = 'Não foi possível salvar neste navegador';
     return false;
+  }
+}
+
+function showSubmissionStatus() {
+  const message = document.getElementById('submission-status');
+  if (message) message.textContent = submissionMessages[state.submission?.status] || '';
+}
+
+async function sendSubmission() {
+  const currentState = state;
+  const generation = state.generatedAt;
+  const answers = Object.fromEntries(fields.filter(isVisible).map(field => [field.key, state.answers[field.key] ?? '']));
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(answers)));
+  if (state !== currentState || !state.completed || state.generatedAt !== generation) return;
+
+  const fingerprint = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  const previous = state.submission?.fingerprint === fingerprint ? state.submission : null;
+  if (previous && previous.status !== 'rejected') return;
+
+  const submission = { id: previous?.id || crypto.randomUUID(), fingerprint, status: 'sending' };
+  state.submission = submission;
+  persist();
+  showSubmissionStatus();
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 35000);
+  try {
+    const response = await fetch(submissionEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ submission_id: submission.id, answers }),
+      signal: controller.signal
+    });
+    const result = await response.json();
+    if (response.status === 200 && result.status === 'sent' && result.submission_id === submission.id) {
+      submission.status = 'sent';
+    } else if ([400, 413, 415, 422, 429].includes(response.status) ||
+      (response.status === 502 && result.error === 'rd_rejected') ||
+      (response.status === 503 && result.error === 'integration_not_configured')) {
+      submission.status = 'rejected';
+    } else {
+      submission.status = 'uncertain';
+    }
+  } catch {
+    submission.status = 'uncertain';
+  } finally {
+    clearTimeout(timeout);
+    if (state.submission === submission) {
+      persist();
+      showSubmissionStatus();
+    }
   }
 }
 
@@ -181,6 +243,11 @@ function render(focus = false) {
       review: () => { state.completed = false; state.step = 0; persist(); render(true); },
       rates: rates => { state.rates = rates; persist(); }
     });
+    const submissionStatus = el('p', 'privacy-notice');
+    submissionStatus.id = 'submission-status';
+    submissionStatus.setAttribute('role', 'status');
+    document.querySelector('.report-heading').after(submissionStatus);
+    showSubmissionStatus();
     document.querySelectorAll('a[href="#planejador"]').forEach(a => { a.href = '#planning-report'; });
     if (focus) { document.getElementById('planning-report').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); document.querySelector('.report-heading h2').focus({ preventScroll: true }); }
     return;
@@ -190,7 +257,7 @@ function render(focus = false) {
   const title = el('h3', 'step-title', localLabel(stage.title)); title.tabIndex = -1;
   content.replaceChildren(title, el('p', 'step-description', stage.description), ...stage.fields.map(createField));
   if (state.step === 4) {
-    const privacy = el('p', 'privacy-notice', 'Seus dados são usados para personalizar este planejamento e ficam apenas neste navegador. Nesta versão, não há envio ao RD Station, por e-mail ou para comunicações promocionais. Você pode apagar seus dados locais a qualquer momento.');
+    const privacy = el('p', 'privacy-notice', 'Ao gerar o planejamento, seus dados profissionais e suas respostas são enviados à Fora da Terra e registrados no RD Station para atendimento e acompanhamento comercial. Seu progresso também fica salvo neste navegador. A opção “Apagar meus dados locais” remove a cópia do navegador.');
     content.append(privacy);
   }
   document.getElementById('back').disabled = state.step === 0;
@@ -241,6 +308,7 @@ form.addEventListener('change', event => {
 });
 form.addEventListener('submit', event => {
   event.preventDefault();
+  if (state.completed) return;
   for (const field of stages[state.step].fields.filter(isVisible)) {
     const input = form.elements.namedItem(field.key);
     const value = input.value;
@@ -272,6 +340,7 @@ form.addEventListener('submit', event => {
   }
   persist();
   render(true);
+  if (state.completed && location.origin === 'https://pages.foradaterra.com.br') void sendSubmission();
 });
 document.getElementById('back').addEventListener('click', () => { state.step = Math.max(0, state.step - 1); persist(); render(true); });
 document.getElementById('clear-local-data').addEventListener('click', () => {
