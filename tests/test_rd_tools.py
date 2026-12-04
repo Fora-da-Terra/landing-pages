@@ -48,7 +48,7 @@ class RDTests(unittest.TestCase):
     def test_actual_php_schema_and_payload(self):
         exported = rd.php_export("summary")
         self.assertEqual(exported["characters"], len(exported["summary"]))
-        self.assertEqual(len(rd.php_export("fields")), 12)
+        self.assertEqual(len(rd.php_export("fields")), 1)
 
     def test_live_requires_both_flags(self):
         class Args:

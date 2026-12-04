@@ -28,10 +28,14 @@ $zero=\FDT\Planner\validate($input);
 check($zero['clients']==='0' && !isset($zero['when']), 'Zero ou condicional tratados incorretamente.');
 check(strpos(\FDT\Planner\summary($zero, 'id', 'data'), 'Não se aplica')!==false, 'Condicional nao identificada.');
 $defs=\FDT\Planner\field_definitions();
-check(count($defs)===12, 'Esperados 12 campos.');
-check(count(array_unique(array_column($defs,'api_identifier')))===12, 'Campos duplicados.');
+check(count($defs)===1, 'Esperado um campo.');
+$customFields = array_filter(array_keys($payload['payload']), function ($key) {
+    return strpos($key, 'cf_') === 0;
+});
+check(array_values($customFields) === ['cf_fdt_planejamento_resumo'], 'Esperado apenas o campo de resumo no envio.');
+check($defs[0]['api_identifier'] === 'cf_fdt_planejamento_resumo' && $defs[0]['presentation_type'] === 'TEXT_AREA', 'Definicao do resumo invalida.');
 $input=$answers; $input['integration']='Trabalham independentemente';
 check(\FDT\Planner\diagnostic($input)['scores']['Impacto']===62.5, 'Impacto fracionario incorreto.');
 $input['image']='Nunca avaliamos essa questão';
 check(\FDT\Planner\diagnostic($input)['level']==='Avaliação parcial', 'N/A virou zero.');
-echo "PASS: schema, Unicode, resumo, 12 campos, validacoes, condicionais, limite sem truncamento e PWR5.\n";
+echo "PASS: schema, Unicode, resumo, campo unico, validacoes, condicionais, limite sem truncamento e PWR5.\n";

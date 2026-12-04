@@ -9,5 +9,5 @@ output.parent.mkdir(exist_ok=True)
 with ZipFile(output, "w", ZIP_DEFLATED) as archive:
     for name in ["public/submit.php", "private/lib/planner.php", "private/lib/runtime.php", "private/lib/questionnaire.json"]:
         archive.write(source / name, name)
-    archive.write(root / ".env.example", "private/.env.example")
+    archive.write(source / "private/config.example.php", "private/config.example.php")
 print(output)

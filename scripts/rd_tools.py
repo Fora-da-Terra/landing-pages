@@ -48,9 +48,25 @@ def php_export(command: str, fixture: str | None = None) -> object:
 
 
 class APIError(Exception):
-    def __init__(self, status: int):
+    def __init__(self, status: int, operation: str = "", detail: str = ""):
         self.status = status
-        super().__init__(f"RD retornou HTTP {status}; nenhum segredo ou corpo de resposta foi exibido.")
+        context = f" em {operation}" if operation else ""
+        super().__init__(f"RD retornou HTTP {status}{context}{detail}; nenhum segredo ou corpo de resposta foi exibido.")
+
+
+def field_error_detail(error: HTTPError) -> str:
+    """Emite somente categorias fixas, sem copiar texto retornado pelo RD."""
+    try:
+        body = error.read(8192).decode("utf-8", errors="replace").lower()
+    except OSError:
+        return ""
+    attributes = ("api_identifier", "data_type", "presentation_type", "name", "label", "validation_rules")
+    mentioned = [attribute for attribute in attributes if re.search(rf"\b{attribute}\b", body)]
+    if re.search(r"already exists|already been taken|duplicate|j[aá] existe", body):
+        mentioned.append("possível duplicidade")
+    if re.search(r"limit reached|maximum number of|limite atingido", body):
+        mentioned.append("possível limite de campos")
+    return f" (indícios na resposta: {', '.join(mentioned)})" if mentioned else " (sem detalhe reconhecido)"
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -75,7 +91,11 @@ class RDClient:
                 content = response.read(2_000_000)
                 return json.loads(content.decode("utf-8")) if content else {}
         except HTTPError as error:
-            raise APIError(error.code) from None
+            endpoint = "/platform/contacts/email:<omitido>" if path.startswith("/platform/contacts/email:") else path
+            detail = ""
+            if error.code == 400 and method == "POST" and path == "/platform/contacts/fields":
+                detail = field_error_detail(error)
+            raise APIError(error.code, f"{method} {endpoint}", detail) from None
         except (URLError, TimeoutError):
             raise RuntimeError("Falha de conexao/TLS ou timeout. Nenhuma gravacao sera repetida automaticamente.") from None
 
@@ -185,7 +205,14 @@ def main(argv=None):
         raise ValueError("Use tamanhos de 1 a 100000 caracteres.")
     # Prepara todos os textos antes de criar campo/contato.
     texts = [sample["summary"]] + [text_of_size(sample["summary"], size) for size in sizes if size >= len(sample["summary"]) + 100]
-    ensure_field(client, {"api_identifier": field, "data_type": "STRING", "presentation_type": "TEXT_AREA", "name": {"default": "FDT — Teste de texto", "pt-BR": "FDT — Teste de texto"}, "label": {"default": "FDT — Teste de texto", "pt-BR": "FDT — Teste de texto"}})
+    test_label = {"pt-BR": "FDT Teste de texto"}
+    ensure_field(client, {
+        "api_identifier": field,
+        "data_type": "STRING",
+        "presentation_type": "TEXT_AREA",
+        "name": test_label,
+        "label": test_label,
+    })
     # PATCH por email nao recebe email no body e nao registra evento de conversao.
     client.request("PATCH", contact_path, {"name": "TESTE FDT — validar texto; pode excluir"})
     results = []

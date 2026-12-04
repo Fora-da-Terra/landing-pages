@@ -3,10 +3,15 @@ require_once __DIR__ . '/../integrations/php/private/lib/runtime.php';
 function verify($condition, $message) { if (!$condition) throw new RuntimeException($message); }
 $directory = sys_get_temp_dir() . '/fdt-endpoint-test-' . bin2hex(random_bytes(8));
 $store = new \FDT\Endpoint\Store($directory);
-$config = ['FDT_RD_ENABLED'=>'true','FDT_RD_ALLOWED_ORIGIN'=>'https://lp.example.com','FDT_RD_ACCESS_TOKEN'=>'offline-only','FDT_RD_SUMMARY_MAX_CHARS'=>'8000'];
+$config = ['FDT_RD_ENABLED'=>'true','FDT_RD_ALLOWED_ORIGIN'=>'https://lp.example.com','FDT_RD_API_KEY'=>'offline-only','FDT_RD_SUMMARY_MAX_CHARS'=>'8000'];
 $fixture = json_decode(file_get_contents(__DIR__ . '/fixtures/rd-submission.json'), true);
 $calls = 0; $nextCode = 200;
-$transport = function ($url, $body, $token) use (&$calls, &$nextCode) { $calls++; return ['status'=>$nextCode, 'json'=>['event_uuid'=>'offline-event']]; };
+$transport = function ($body, $apiKey) use (&$calls, &$nextCode) {
+    verify($apiKey === 'offline-only', 'Chave de API nao encaminhada.');
+    verify($body['event_type'] === 'CONVERSION' && $body['event_family'] === 'CDP', 'Evento invalido.');
+    $calls++;
+    return ['status'=>$nextCode, 'json'=>['event_uuid'=>'offline-event']];
+};
 $request = function ($data, $origin='https://lp.example.com', $method='POST', $override=null) use ($config, $store, $transport) {
     return \FDT\Endpoint\handle($method, $origin, json_encode($data), '127.0.0.1', $override ?? $config, $store, $transport);
 };
@@ -34,12 +39,10 @@ try {
     $newStore = new \FDT\Endpoint\Store($directory);
     $result=\FDT\Endpoint\handle('POST','https://lp.example.com',json_encode($fixture),'127.0.0.2',$config,$newStore,$transport);
     verify($result['body']['duplicate']===true && $calls===4, 'Novo processo esqueceu idempotencia.');
-    // Renovacao OAuth direta, sem WordPress.
-    $oauthConfig=array_merge($config,['FDT_RD_CLIENT_ID'=>'fake-id','FDT_RD_CLIENT_SECRET'=>'fake-secret','FDT_RD_REFRESH_TOKEN'=>'fake-refresh']);
-    $queue=[['status'=>401,'json'=>null],['status'=>200,'json'=>['access_token'=>'fake-new-token','refresh_token'=>'fake-new-refresh']],['status'=>200,'json'=>['event_uuid'=>'new-event']]];
-    $oauth=function($url,$body,$token) use (&$queue) { return array_shift($queue); };
-    verify(\FDT\Endpoint\send($oauthConfig,$store,$oauth,[])['status']===200 && count($queue)===0,'Refresh OAuth falhou.');
-    echo "PASS: endpoint PHP independente, origem, preflight, envio, idempotencia em arquivos, conflitos, timeout, retry e OAuth. Sem rede ou WordPress.\n";
+    $nextCode=401;
+    $fixture['submission_id']='00000000-0000-4000-8000-000000000004';
+    verify($request($fixture)['code']===502 && $calls===5, 'Chave rejeitada disparou nova chamada.');
+    echo "PASS: endpoint PHP independente, origem, preflight, envio, idempotencia em arquivos, conflitos, timeout, retry e API key. Sem rede ou WordPress.\n";
 } finally {
     foreach (glob($directory . '/*.json') as $file) unlink($file);
     rmdir($directory);

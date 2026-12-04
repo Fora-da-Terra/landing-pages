@@ -133,21 +133,13 @@ function mb_free_upper(string $value): string {
 }
 
 function field_definitions(): array {
-    $mapping = ['segment'=>'segmento','size'=>'colaboradores','leadBusinessModel'=>'modelo_negocio','nextBudget'=>'orcamento_2027','challenge'=>'desafio','priority'=>'prioridade_2027','execution'=>'execucao','when'=>'prazo_inicio'];
-    $out = [];
-    foreach (schema() as $stage) foreach ($stage['fields'] as $field) {
-        if (!isset($mapping[$field['key']])) continue;
-        $out[] = ['api_identifier'=>'cf_fdt_' . $mapping[$field['key']], 'data_type'=>'STRING', 'presentation_type'=>'COMBO_BOX', 'name'=>['pt-BR'=>'FDT — ' . $mapping[$field['key']]], 'label'=>['pt-BR'=>$field['label']], 'validation_rules'=>['valid_options'=>array_map(function ($value) { return ['value'=>$value, 'label'=>['pt-BR'=>$value]]; }, $field['options'])]];
-    }
-    foreach (['planejamento_resumo'=>'TEXT_AREA','planejamento_id'=>'TEXT_INPUT','planejamento_data'=>'TEXT_INPUT','planejamento_versao'=>'TEXT_INPUT'] as $name=>$type) {
-        $out[] = ['api_identifier'=>'cf_fdt_' . $name, 'data_type'=>'STRING', 'presentation_type'=>$type, 'name'=>['pt-BR'=>'FDT — ' . $name], 'label'=>['pt-BR'=>'FDT — ' . $name]];
-    }
-    foreach ($out as &$definition) {
-        $definition['name']['default'] = $definition['name']['pt-BR'];
-        $definition['label']['default'] = $definition['label']['pt-BR'];
-    }
-    unset($definition);
-    return $out;
+    return [[
+        'api_identifier' => 'cf_fdt_planejamento_resumo',
+        'data_type' => 'STRING',
+        'presentation_type' => 'TEXT_AREA',
+        'name' => ['pt-BR' => 'FDT Resumo do planejamento'],
+        'label' => ['pt-BR' => 'FDT Resumo do planejamento'],
+    ]];
 }
 
 function conversion(array $answers, string $id, string $date, string $campaign, int $maxChars): array {
@@ -155,11 +147,7 @@ function conversion(array $answers, string $id, string $date, string $campaign, 
     if ($maxChars < 1 || text_length($text) > $maxChars) {
         throw new \LengthException('Resumo excede o tamanho validado. Nenhum texto foi truncado.');
     }
-    $payload = ['conversion_identifier'=>$campaign, 'email'=>$answers['leadEmail'], 'name'=>$answers['leadName'], 'company_name'=>$answers['leadCompany'], 'job_title'=>$answers['leadRole'], 'mobile_phone'=>'+55' . preg_replace('/\D/', '', $answers['leadPhone']), 'cf_fdt_planejamento_resumo'=>$text, 'cf_fdt_planejamento_id'=>$id, 'cf_fdt_planejamento_data'=>$date, 'cf_fdt_planejamento_versao'=>'2'];
+    $payload = ['conversion_identifier'=>$campaign, 'email'=>$answers['leadEmail'], 'name'=>$answers['leadName'], 'company_name'=>$answers['leadCompany'], 'job_title'=>$answers['leadRole'], 'mobile_phone'=>'+55' . preg_replace('/\D/', '', $answers['leadPhone']), 'cf_fdt_planejamento_resumo'=>$text];
     if ($answers['website'] !== '') $payload['company_site'] = preg_match('#^https?://#i', $answers['website']) ? $answers['website'] : 'https://' . $answers['website'];
-    foreach (['segment'=>'segmento','size'=>'colaboradores','leadBusinessModel'=>'modelo_negocio','nextBudget'=>'orcamento_2027','challenge'=>'desafio','priority'=>'prioridade_2027','execution'=>'execucao','when'=>'prazo_inicio'] as $key=>$name) {
-        // Limpa prazo anterior se a nova resposta nao o utiliza.
-        $payload['cf_fdt_' . $name] = $answers[$key] ?? '';
-    }
     return ['event_type'=>'CONVERSION', 'event_family'=>'CDP', 'payload'=>$payload];
 }

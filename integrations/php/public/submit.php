@@ -5,7 +5,7 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
 // Na hospedagem, ajustar somente este caminho (ou FDT_RD_PRIVATE_DIR no servidor).
-$privateDirectory = getenv('FDT_RD_PRIVATE_DIR') ?: dirname(__DIR__) . '/private';
+$privateDirectory = dirname(__DIR__, 3) . '/fdt-planner';
 try {
     $private = realpath($privateDirectory);
     $documentRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? __DIR__);
@@ -16,7 +16,10 @@ try {
     };
     if (!$private || !$documentRoot || $within($private, $documentRoot)) throw new RuntimeException('Diretorio privado precisa ficar fora da raiz publica.');
     require_once $private . '/lib/runtime.php';
-    $config = \FDT\Endpoint\load_config($private . '/.env');
+    $configPath = $private . '/config.php';
+    if (!is_file($configPath)) throw new RuntimeException('Configuracao privada indisponivel.');
+    $config = require $configPath;
+    if (!is_array($config)) throw new RuntimeException('Configuracao privada invalida.');
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
     $allowed = rtrim($config['FDT_RD_ALLOWED_ORIGIN'] ?? '', '/');
     if ($origin !== '' && $origin === $allowed && preg_match('#^https://[^/]+$#', $allowed)) {

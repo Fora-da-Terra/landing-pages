@@ -82,9 +82,7 @@ RD_TEST_EMAIL=endereco_dedicado_a_testes
 FDT_RD_ENABLED=false
 ```
 
-O endpoint PHP aceita `RD_ACCESS_TOKEN` quando `FDT_RD_ACCESS_TOKEN` estiver vazio. Evite manter um valor antigo em `FDT_RD_ACCESS_TOKEN`, pois ele tem prioridade sobre `RD_ACCESS_TOKEN`.
-
-O access token tem prazo de validade; consulte `expires_in` na resposta. O endpoint PHP pode renovar o token usando Client ID, Client Secret e Refresh Token. Os scripts locais de teste não fazem renovação automática: atualize `RD_ACCESS_TOKEN` se ele expirar.
+As credenciais OAuth são de uso local. O endpoint PHP de produção usa uma API Key de conversões. Os scripts locais não renovam o access token automaticamente.
 
 ## 5. Escolher o e-mail de teste
 
@@ -117,7 +115,7 @@ Esse comando cria ou reutiliza um campo isolado de teste e cria o contato dedica
 
 O resultado é salvo em `.runtime/rd-text-probe.json`, sem credenciais ou dados do contato. O maior tamanho aprovado é apenas um tamanho testado, não um limite oficial do RD. Confira também a apresentação do texto na interface da plataforma.
 
-Depois de validar o campo, o provisionamento dos campos de produção é uma operação separada:
+Depois de validar o campo, o provisionamento do campo de resumo é uma operação separada:
 
 ```powershell
 python scripts/rd_tools.py fields --live --allow-write
