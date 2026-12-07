@@ -51,11 +51,11 @@
     'Sem previsão': 'Defina um cronograma viável antes de assumir compromissos de execução.'
   };
   const support = [
-    'A FDT pode apoiar inteligência de mercado, segmentação e ciclos de revisão estratégica.',
-    'A FDT pode traduzir diferenciais em posicionamento, cases e comunicação consistente.',
-    'A FDT pode conectar canais, campanhas e relacionamento à jornada dos compradores.',
-    'A FDT pode ajudar a integrar processos, metas e indicadores de marketing e vendas.',
-    'A FDT pode apoiar integração de CRM, automação e uso de dados na operação.'
+    'A Fora da Terra pode apoiar inteligência de mercado, segmentação e ciclos de revisão estratégica.',
+    'A Fora da Terra pode traduzir diferenciais em posicionamento, cases e comunicação consistente.',
+    'A Fora da Terra pode conectar canais, campanhas e relacionamento à jornada dos compradores.',
+    'A Fora da Terra pode ajudar a integrar processos, metas e indicadores de marketing e vendas.',
+    'A Fora da Terra pode apoiar integração de CRM, automação e uso de dados na operação.'
   ];
   const notices = [
     ['Base de planejamento organizada. Próximo avanço: aprofundar inteligência de mercado e revisar segmentos e metas periodicamente.', 'Há direção definida, mas falta rotina de acompanhamento. Revise indicadores mensalmente e prioridades a cada trimestre.', 'As ações são pontuais. Conecte objetivos, públicos, orçamento e indicadores em um plano comum.', 'Comece pelos fundamentos: metas comerciais, mercados prioritários e recursos disponíveis.'],

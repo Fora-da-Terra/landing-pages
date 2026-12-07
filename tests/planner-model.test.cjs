@@ -15,7 +15,7 @@ test('PWR5 preserves full declared structure and identifies continuous improveme
   assert.equal(result.index, 100);
   assert.equal(result.level, 'Evolução e escala');
   assert.ok(result.pillars.every(p => p.recommendation.includes('Próximo avanço')));
-  assert.ok(result.pillars.every(p => p.support.includes('FDT')));
+  assert.ok(result.pillars.every(p => p.support.includes('Fora da Terra')));
 });
 
 test('PWR5 preserves fractional impact, does not penalize traditional channels, and handles unknowns', () => {
