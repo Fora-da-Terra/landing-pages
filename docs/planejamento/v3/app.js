@@ -145,6 +145,7 @@ async function sendSubmission() {
     const result = await response.json();
     if (response.status === 200 && result.status === 'sent' && result.submission_id === submission.id) {
       submission.status = 'sent';
+      window.trackPlannerEvent?.('generate_lead');
     } else if ([400, 413, 415, 422, 429].includes(response.status) ||
       (response.status === 502 && result.error === 'rd_rejected') ||
       (response.status === 503 && result.error === 'integration_not_configured')) {
@@ -340,7 +341,10 @@ form.addEventListener('submit', event => {
   }
   persist();
   render(true);
-  if (state.completed && location.origin === 'https://pages.foradaterra.com.br') void sendSubmission();
+  if (state.completed) {
+    window.trackPlannerEvent?.('planner_report_generated');
+    if (location.origin === 'https://pages.foradaterra.com.br') void sendSubmission();
+  }
 });
 document.getElementById('back').addEventListener('click', () => { state.step = Math.max(0, state.step - 1); persist(); render(true); });
 document.getElementById('clear-local-data').addEventListener('click', () => {

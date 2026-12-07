@@ -13,6 +13,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
     // Testar offline, diretamente pelo arquivo, sem iniciar servidor.
     await page.route('https://**/*', route => route.abort());
     await page.goto(pathToFileURL(path.resolve(__dirname, '../docs/planejamento/index.html')).href);
+    assert.equal(await page.locator('.planner-card').evaluate(card => getComputedStyle(card).backgroundColor), 'rgb(255, 255, 255)');
+    assert.equal(await page.evaluate(() => typeof window.trackPlannerEvent), 'undefined');
+    const analyticsEvents = [];
+    await page.exposeFunction('trackPlannerEvent', name => { analyticsEvents.push(name); });
     const radio = (name, index = 0) => page.locator(`[name="${name}"]`).nth(index).check();
     const next = () => page.locator('#next').click();
     assert.equal(await page.evaluate(() => stages.flatMap(s => s.fields).length), 26);
@@ -35,10 +39,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
     await page.locator('#leadPhone').fill('11999999999'); await page.locator('#leadBusinessModel').selectOption({ index: 1 });
     await page.locator('#website').fill('javascript:alert(1)'); await next();
     assert.equal(await page.locator('#form-error').isVisible(), true);
+    assert.deepEqual(analyticsEvents, []);
     await page.locator('#website').fill('example.com'); await next();
     assert.equal(await page.locator('#planning-report').isVisible(), true);
     assert.equal(await page.locator('#planejador').isVisible(), false);
     assert.equal(await page.locator('#submission-status').innerText(), '');
+    assert.deepEqual(analyticsEvents, ['planner_report_generated']);
     const submission = await page.evaluate(async () => {
       const requests = [];
       const originalFetch = window.fetch;
@@ -59,6 +65,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
       }
     });
     assert.equal(submission.status, 'sent');
+    assert.deepEqual(analyticsEvents, ['planner_report_generated', 'generate_lead']);
     assert.equal(submission.requests.length, 2);
     assert.deepEqual(submission.requests[0], submission.requests[1]);
     assert.equal(submission.requests[0].url, 'https://andrepereira.com.br/fora-da-terra/api/submit.php');
@@ -77,6 +84,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
     assert.match(await page.locator('#funnel-output').innerText(), /500/);
     await page.locator('#funnel-rate-2').fill('100'); await page.reload();
     assert.equal(await page.locator('#funnel-rate-2').inputValue(), '100');
+    assert.deepEqual(analyticsEvents, ['planner_report_generated', 'generate_lead']);
     await page.screenshot({ path: path.join(os.tmpdir(), 'fdt-report-desktop.png'), fullPage: true });
     for (const width of [360, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });

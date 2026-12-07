@@ -272,6 +272,7 @@ form.addEventListener('submit', event => {
   }
   persist();
   render(true);
+  if (state.completed) window.trackPlannerEvent?.('planner_report_generated');
 });
 document.getElementById('back').addEventListener('click', () => { state.step = Math.max(0, state.step - 1); persist(); render(true); });
 document.getElementById('clear-local-data').addEventListener('click', () => {

@@ -28,6 +28,15 @@ PDF, envio de e-mail e score comercial ficam para uma próxima fase. O CTA usa o
 
 O backend RD Station é um endpoint PHP independente na Hostinger. O teste de produção confirmou que o resumo chegou ao RD em um único campo, com correspondência exata. Veja [integração e scripts de teste](integrations/README.md).
 
+## Eventos do GA4
+
+O arquivo compartilhado `docs/planejamento/analytics.js` carrega o container `GTM-K9HB77M5` em `/planejamento/`, `/planejamento/v2/` e `/planejamento/v3/` no domínio `https://pages.foradaterra.com.br`. Importe [planejamento-ga4.json](integrations/gtm/planejamento-ga4.json) pelo menu **Administrador → Importar contêiner → Mesclar**. O arquivo inclui a Tag do Google para `G-2MZEKE3HL4` com a visualização automática de página desativada, além das duas tags de evento e seus acionadores.
+
+- `planner_report_generated` registra a geração do relatório após validar as respostas.
+- `generate_lead` registra a confirmação do envio ao RD Station na página padrão e na v3. A v2 gera o relatório localmente. Marque `generate_lead` como evento principal na propriedade do GA4 para medir leads.
+
+Os eventos não incluem respostas nem dados profissionais. A abertura de um relatório salvo e a edição das taxas não disparam esses eventos.
+
 ## Organização e verificação
 
 - `app.js`: questionário, validações, migração e armazenamento.
